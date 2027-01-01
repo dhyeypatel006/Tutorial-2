@@ -1,0 +1,40 @@
+@model IEnumerable<Tutorial_2.Models.Employee>
+@{
+    ViewData["Title"] = "Employee Home";
+}
+
+<h2>Employee Home Page</h2>
+<p>Welcome to EmployeePortal.</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+    </tr>
+    @foreach (var emp in Model)
+    {
+        <tr>
+            <td>@emp.Id</td>
+            <td>@emp.Name</td>
+            <td>@emp.Department</td>
+            <td>@emp.salary</td>
+            <td>
+                <a asp-controller="Employee" asp-action="Details" asp-route-id="@emp.Id">Details</a> |
+                <a asp-controller="Employee" asp-action="EmployeeJson" asp-route-id="@emp.Id">JSON</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+
+<h4>Action Result Links</h4>
+<ul>
+    <li><a asp-controller="Employee" asp-action="Index">/Employee/Index</a> - ViewResult</li>
+    <li><a asp-controller="Employee" asp-action="Details" asp-route-id="101">/Employee/Details/101</a> - ViewResult</li>
+    <li><a asp-controller="Employee" asp-action="Department">/Employee/Department</a> - ContentResult</li>
+    <li><a asp-controller="Employee" asp-action="EmployeeJson">/Employee/EmployeeJson</a> - JsonResult</li>
+    <li><a asp-controller="Employee" asp-action="GoToHome">/Employee/GoToHome</a> - RedirectToActionResult</li>
+    <li><a asp-controller="Employee" asp-action="Details" asp-route-id="999">/Employee/Details/999</a> - NotFoundResult (404)</li>
+</ul>

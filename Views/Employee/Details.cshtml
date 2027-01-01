@@ -1,0 +1,33 @@
+@model Tutorial_2.Models.Employee
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+
+<table class="table table-bordered" style="max-width: 600px;">
+    <tr>
+        <th width="35%">Field</th>
+        <th width="65%">Details</th>
+    </tr>
+    <tr>
+        <td>Employee ID</td>
+        <td>@Model.Id</td>
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <td>Department</td>
+        <td>@Model.Department</td>
+    </tr>
+
+    <tr>
+        <td>Salary</td>
+        <td>@Model.salary</td>
+    </tr>
+</table>
+
+<br />
+<a asp-controller="Employee" asp-action="Index">Back to Home</a>
